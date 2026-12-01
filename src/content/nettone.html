@@ -142,16 +142,16 @@ div[style*="padding: 40px"],div[style*="padding: 36px"],form[style*="padding: 36
       <h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">Agende uma análise personalizada com um especialista</h2>
       <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3D4C61">Preencha seus dados. Um especialista da Nettcom analisa como sua equipe comercial trabalha hoje e mostra, na prática, como centralizar ligações, WhatsApp, funil e metas no NettOne.</p>
     </div>
-    <form onsubmit="event.preventDefault()" style="flex: 1 1 460px; min-width: 0; background: #F3F6FA; border: 1px solid #E1E7EF; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
-      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Nome<input type="text" placeholder="Seu nome" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #FFFFFF"></label>
+    <form id="nettone-lead-form" action="mailto:9dj13cevkljeket4i6ofl942hkqxp156@hook.us1.make.com" method="post" enctype="text/plain" style="flex: 1 1 460px; min-width: 0; background: #F3F6FA; border: 1px solid #E1E7EF; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Nome<input type="text" name="nome" placeholder="Seu nome" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #FFFFFF"></label>
       <div style="display: flex; flex-wrap: wrap; gap: 18px">
-        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">WhatsApp<input type="tel" placeholder="(00) 00000-0000" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #FFFFFF"></label>
-        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">E-mail<input type="email" placeholder="voce@empresa.com.br" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #FFFFFF"></label>
+        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">WhatsApp<input type="tel" name="whatsapp" placeholder="(00) 00000-0000" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #FFFFFF"></label>
+        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">E-mail<input type="email" name="email" placeholder="voce@empresa.com.br" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #FFFFFF"></label>
       </div>
-      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Nome da sua empresa<input type="text" placeholder="Empresa" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #FFFFFF"></label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Nome da sua empresa<input type="text" name="empresa" placeholder="Empresa" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #FFFFFF"></label>
       <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Quantos vendedores tem sua equipe comercial?
-        <select style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #0F2742">
-          <option>Selecione</option>
+        <select name="equipe" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #0F2742">
+          <option value="">Selecione</option>
           <option>1 a 4 vendedores</option>
           <option>5 a 15 vendedores</option>
           <option>16 a 40 vendedores</option>
@@ -159,8 +159,26 @@ div[style*="padding: 40px"],div[style*="padding: 36px"],form[style*="padding: 36
         </select>
       </label>
       <button class="btn" type="submit" style="height: 56px; border: none; border-radius: 12px; background: #1E8E3E; color: #FFFFFF; font-size: 17px; font-weight: 700; font-family: Inter, sans-serif; cursor: pointer; margin-top: 6px">Quero minha análise gratuita</button>
-      <span style="font-size: 13px; color: #56657A; text-align: center">Seus dados são usados apenas para o contato da Nettcom.</span>
+      <span style="font-size: 13px; color: #56657A; text-align: center">O botão abre seu aplicativo de e-mail. Clique em Enviar no aplicativo para concluir.</span>
     </form>
+    <script>
+      const leadForm = document.getElementById('nettone-lead-form');
+      leadForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const fields = new FormData(leadForm);
+        const subject = 'Solicitação de análise gratuita | NettOne';
+        const body = [
+          'Nome: ' + fields.get('nome'),
+          'WhatsApp: ' + fields.get('whatsapp'),
+          'E-mail: ' + fields.get('email'),
+          'Empresa: ' + fields.get('empresa'),
+          'Tamanho da equipe comercial: ' + fields.get('equipe'),
+        ].join('\r\n');
+        window.location.href = leadForm.action
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+      });
+    </script>
   </div>
 </section>
 
