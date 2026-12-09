@@ -160,7 +160,7 @@ div[style*="padding: 40px"],div[style*="padding: 36px"],form[style*="padding: 36
         </select>
       </label>
       <button class="btn" type="submit" style="height: 56px; border: none; border-radius: 12px; background: #1E8E3E; color: #FFFFFF; font-size: 17px; font-weight: 700; font-family: Inter, sans-serif; cursor: pointer; margin-top: 6px">Quero minha análise gratuita</button>
-      <span style="font-size: 13px; color: #56657A; text-align: center">O botão abre seu aplicativo de e-mail. Clique em Enviar no aplicativo para concluir.</span>
+      <span id="nettone-lead-status" role="status" style="font-size: 13px; color: #56657A; text-align: center">O botão abre seu aplicativo de e-mail. Clique em Enviar no aplicativo para concluir.</span>
     </form>
     <script>
       const leadForm = document.getElementById('nettone-lead-form');
@@ -175,6 +175,10 @@ div[style*="padding: 40px"],div[style*="padding: 36px"],form[style*="padding: 36
           'Empresa: ' + fields.get('empresa'),
           'Tamanho da equipe comercial: ' + fields.get('equipe'),
         ].join('\r\n');
+        const firstName = String(fields.get('nome') ?? '').trim().split(/\s+/)[0];
+        const greeting = firstName ? 'Obrigado, ' + firstName + '!' : 'Obrigado pelo interesse!';
+        document.getElementById('nettone-lead-status').textContent =
+          greeting + ' Sua solicitação está pronta para envio. Clique em Enviar no seu aplicativo de e-mail para encaminhá-la à Nettcom.';
         window.location.href = leadForm.action
           + '?subject=' + encodeURIComponent(subject)
           + '&body=' + encodeURIComponent(body);
