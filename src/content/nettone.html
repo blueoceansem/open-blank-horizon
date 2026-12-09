@@ -143,7 +143,7 @@ div[style*="padding: 40px"],div[style*="padding: 36px"],form[style*="padding: 36
       <h2 style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em">Agende uma análise personalizada com um especialista</h2>
       <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3D4C61">Preencha seus dados. Um especialista da Nettcom analisa como sua equipe comercial trabalha hoje e mostra, na prática, como centralizar ligações, WhatsApp, funil e metas no NettOne.</p>
     </div>
-    <form id="nettone-lead-form" action="mailto:9dj13cevkljeket4i6ofl942hkqxp156@hook.us1.make.com" method="post" enctype="text/plain" style="flex: 1 1 460px; min-width: 0; background: #F3F6FA; border: 1px solid #E1E7EF; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
+    <form id="nettone-lead-form" action="/" method="post" style="flex: 1 1 460px; min-width: 0; background: #F3F6FA; border: 1px solid #E1E7EF; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
       <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Nome<input type="text" name="nome" placeholder="Seu nome" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #FFFFFF"></label>
       <div style="display: flex; flex-wrap: wrap; gap: 18px">
         <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">WhatsApp<input type="tel" name="whatsapp" placeholder="(00) 00000-0000" style="height: 48px; border: 1px solid #C3CDDA; border-radius: 10px; padding: 0 14px; font-size: 16px; background: #FFFFFF"></label>
@@ -160,28 +160,37 @@ div[style*="padding: 40px"],div[style*="padding: 36px"],form[style*="padding: 36
         </select>
       </label>
       <button class="btn" type="submit" style="height: 56px; border: none; border-radius: 12px; background: #1E8E3E; color: #FFFFFF; font-size: 17px; font-weight: 700; font-family: Inter, sans-serif; cursor: pointer; margin-top: 6px">Quero minha análise gratuita</button>
-      <span id="nettone-lead-status" role="status" style="font-size: 13px; color: #56657A; text-align: center">O botão abre seu aplicativo de e-mail. Clique em Enviar no aplicativo para concluir.</span>
+      <span id="nettone-lead-status" role="status" style="font-size: 13px; color: #56657A; text-align: center">Seus dados são usados para o contato da Nettcom.</span>
     </form>
     <script>
       const leadForm = document.getElementById('nettone-lead-form');
-      leadForm.addEventListener('submit', (event) => {
+      const leadStatus = document.getElementById('nettone-lead-status');
+      const leadButton = leadForm.querySelector('button[type="submit"]');
+
+      leadForm.addEventListener('submit', async (event) => {
         event.preventDefault();
+        if (leadButton.disabled) return;
+
         const fields = new FormData(leadForm);
-        const subject = 'Solicitação de análise gratuita | NettOne';
-        const body = [
-          'Nome: ' + fields.get('nome'),
-          'WhatsApp: ' + fields.get('whatsapp'),
-          'E-mail: ' + fields.get('email'),
-          'Empresa: ' + fields.get('empresa'),
-          'Tamanho da equipe comercial: ' + fields.get('equipe'),
-        ].join('\r\n');
-        const firstName = String(fields.get('nome') ?? '').trim().split(/\s+/)[0];
-        const greeting = firstName ? 'Obrigado, ' + firstName + '!' : 'Obrigado pelo interesse!';
-        document.getElementById('nettone-lead-status').textContent =
-          greeting + ' Sua solicitação está pronta para envio. Clique em Enviar no seu aplicativo de e-mail para encaminhá-la à Nettcom.';
-        window.location.href = leadForm.action
-          + '?subject=' + encodeURIComponent(subject)
-          + '&body=' + encodeURIComponent(body);
+        const firstName = fields.get('nome').trim().split(/\s+/)[0];
+        leadButton.disabled = true;
+        leadStatus.textContent = 'Enviando sua solicitação…';
+
+        try {
+          const response = await fetch(leadForm.action, {
+            method: 'POST',
+            body: new URLSearchParams(fields),
+          });
+          if (!response.ok) throw new Error('Falha no envio');
+
+          const greeting = firstName ? 'Obrigado, ' + firstName + '!' : 'Obrigado pelo interesse!';
+          leadStatus.textContent = greeting + ' Recebemos sua solicitação de análise gratuita.';
+          leadForm.reset();
+        } catch {
+          leadStatus.textContent = 'Não foi possível enviar sua solicitação. Tente novamente.';
+        } finally {
+          leadButton.disabled = false;
+        }
       });
     </script>
   </div>
